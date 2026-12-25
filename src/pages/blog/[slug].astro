@@ -1,0 +1,15 @@
+---
+import Main from '../../layouts/MainLayout.astro';
+import AffiliateBlock from '../../components/AffiliateBlock.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { posts, byIds, minutes, tagName, catName } from '../../utils/products.js';
+export const getStaticPaths = () => posts.map(a => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.title, datePublished: a.date };
+---
+<Main title={a.title} description={a.summary} image={a.image} schema={schema} affiliate>
+  <article class="prose"><h1>{a.title}</h1><p><a href={`/categorias/${a.category}/`}>{catName(a.category)}</a>, <time datetime={a.date}>{a.date}</time>, {minutes(a)} min</p><img src={a.image} alt="" />
+    {a.blocks.map(b => b.type === 'p' ? <p>{b.text}</p> : b.type === 'h2' ? <h2>{b.text}</h2> : <AffiliateBlock block={b} />)}
+    <p>Etiquetas: {a.tags.map(tagName).join(', ')}</p></article>
+  <section><h2>Productos relacionados</h2><div class="grid">{byIds(a.products).map(p => <ProductCard p={p} />)}</div></section>
+</Main>

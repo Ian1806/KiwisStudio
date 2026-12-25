@@ -1,0 +1,19 @@
+---
+import ProductCard from './ProductCard.astro';
+import { products } from '../utils/products.js';
+const { current, picks = [] } = Astro.props;
+const list = products.filter(p => p.id !== current).sort((a, b) => picks.includes(b.id) - picks.includes(a.id));
+---
+<section aria-labelledby="ruleta"><h2 id="ruleta">También podría interesarte</h2>
+  <button class="btn" data-dir="-1">Anterior</button> <button class="btn" data-dir="1">Siguiente</button> <button class="btn" data-shuffle>Mezclar</button>
+  <div class="track" tabindex="0">{list.map(p => <ProductCard p={p} />)}</div>
+</section>
+<script>
+  const t = document.querySelector('.track')!;
+  document.querySelectorAll<HTMLElement>('[data-dir]').forEach(b => b.onclick = () => t.scrollBy({ left: Number(b.dataset.dir) * t.clientWidth * .8, behavior: 'smooth' }));
+  document.querySelector<HTMLElement>('[data-shuffle]')!.onclick = () => {
+    const a = [...t.children];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    t.append(...a); t.scrollTo({ left: 0 });
+  };
+</script>

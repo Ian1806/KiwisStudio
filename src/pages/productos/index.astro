@@ -1,0 +1,29 @@
+---
+import Main from '../../layouts/MainLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, categories } from '../../utils/products.js';
+---
+<Main title="Catálogo" affiliate>
+  <h1>Catálogo</h1>
+  <input id="q" type="search" placeholder="Buscar" aria-label="Buscar en el catálogo" />
+  <select id="cat" aria-label="Categoría"><option value="">Todas las categorías</option>{categories.map(c => <option value={c.id}>{c.name}</option>)}</select>
+  <select id="sort" aria-label="Orden"><option value="">Orden sugerido</option><option value="1">Precio: menor a mayor</option><option value="-1">Precio: mayor a menor</option></select>
+  <p id="count" role="status"></p>
+  <div class="grid" id="list">{products.map(p => <ProductCard p={p} />)}</div>
+</Main>
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const cards = [...$('list').children] as HTMLElement[];
+  function update() {
+    const q = norm($('q').value), c = $('cat').value, d = Number($('sort').value);
+    const price = (el: HTMLElement) => el.dataset.price ? Number(el.dataset.price) * d : Infinity;
+    cards.forEach(el => el.hidden = !norm(el.dataset.name!).includes(q) || (!!c && el.dataset.cat !== c));
+    $('list').append(...(d ? [...cards].sort((a, b) => price(a) - price(b) || 0) : cards));
+    const n = cards.filter(el => !el.hidden).length;
+    $('count').textContent = n ? `${n} productos` : 'Sin resultados. Prueba otra búsqueda o categoría.';
+  }
+  $('q').value = new URLSearchParams(location.search).get('q') ?? '';
+  ['q', 'cat', 'sort'].forEach(id => $(id).addEventListener('input', update));
+  update();
+</script>

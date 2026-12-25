@@ -1,0 +1,6 @@
+---
+import Main from '../../layouts/MainLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { posts } from '../../utils/products.js';
+---
+<Main title="Blog"><h1>Blog</h1><PostList list={posts} /></Main>

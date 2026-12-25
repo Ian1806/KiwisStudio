@@ -1,0 +1,10 @@
+---
+import Price from './Price.astro';
+import { url, catName, tagName } from '../utils/products.js';
+const { p } = Astro.props;
+---
+<article class="card" data-name={`${p.name} ${p.summary}`} data-cat={p.category} data-price={p.showPrice ? p.price : ''}>
+  <a href={url(p)}><img src={p.image} alt={p.name} width="800" height="600" loading="lazy" /><h3>{p.name}</h3></a>
+  <p><small>{[catName(p.category), ...p.tags.map(tagName)].join(', ')}</small></p>
+  <Price p={p} />
+</article>

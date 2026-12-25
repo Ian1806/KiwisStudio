@@ -1,0 +1,14 @@
+---
+import ProductCard from './ProductCard.astro';
+import AffiliateButton from './AffiliateButton.astro';
+import Price from './Price.astro';
+import { byIds, url, catName } from '../utils/products.js';
+const { block } = Astro.props;
+const items = byIds(block.ids ?? [block.id]);
+---
+{items.length > 0 && <aside class={`block ${block.type}`}>
+  {block.label && <p><strong>{block.label}</strong></p>}
+  {block.type === 'button' ? <AffiliateButton product={items[0]} text={block.text} />
+  : ['compare','list','card'].includes(block.type) ? <div class="grid">{items.map(p => <div><ProductCard p={p} />{block.type === 'compare' && <p>{p.features[0]}. {p.benefits[0]}.</p>}<AffiliateButton product={p} /></div>)}</div>
+  : items.map(p => <div class="split"><img src={p.image} alt={p.name} loading="lazy" /><div><h3><a href={url(p)}>{p.name}</a></h3><p><small>{catName(p.category)}</small></p><p>{block.type === 'note' ? p.recommendation : p.summary}</p><Price p={p} /><AffiliateButton product={p} /></div></div>)}
+</aside>}

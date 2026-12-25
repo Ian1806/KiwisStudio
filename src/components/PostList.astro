@@ -1,0 +1,5 @@
+---
+import { minutes, catName } from '../utils/products.js';
+const { list } = Astro.props;
+---
+<div class="grid">{list.map(a => <article class="card"><a href={`/blog/${a.slug}/`}><img src={a.image} alt="" loading="lazy" /><h3>{a.title}</h3></a><p>{a.summary}</p><small>{catName(a.category)}, {minutes(a)} min de lectura</small></article>)}</div>

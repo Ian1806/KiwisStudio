@@ -1,0 +1,15 @@
+---
+import Main from '../layouts/MainLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import PostList from '../components/PostList.astro';
+import site from '../data/site-config.json';
+import { products, posts, categories } from '../utils/products.js';
+const hero = posts.find(p => p.featured) ?? posts[0];
+---
+<Main title="Inicio" affiliate>
+  <section class="split"><div><h1>{site.tagline}</h1><p>{site.description}</p><a class="btn" href={`/blog/${hero.slug}/`}>Leer: {hero.title}</a></div><img src={hero.image} alt="" /></section>
+  <section><h2>Categorías</h2>{categories.map(c => <a class="btn" href={`/categorias/${c.id}/`}>{c.name}</a>)}</section>
+  <section><h2>Recomendados</h2><div class="grid">{products.filter(p => p.featured).map(p => <ProductCard p={p} />)}</div></section>
+  <section><h2>Populares</h2><div class="grid">{products.filter(p => p.popular).map(p => <ProductCard p={p} />)}</div></section>
+  <section><h2>Últimas publicaciones</h2><PostList list={posts.slice(0, 3)} /></section>
+</Main>

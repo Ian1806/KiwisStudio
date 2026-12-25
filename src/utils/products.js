@@ -1,0 +1,14 @@
+import all from '../data/products.json';
+import categories from '../data/categories.json';
+import tags from '../data/tags.json';
+import articles from '../data/articles.json';
+export const products = all.filter(p => p.active);
+export const byIds = ids => ids.map(id => products.find(p => p.id === id)).filter(Boolean);
+export const url = p => `/productos/${p.id}/`;
+export const catName = id => categories.find(c => c.id === id)?.name ?? id;
+export const tagName = id => tags.find(t => t.id === id)?.name ?? id;
+export const money = (n, c = 'USD') => new Intl.NumberFormat('es-CR', { style: 'currency', currency: c }).format(n);
+export const related = (p, n = 3) => [...new Set([...byIds(p.related), ...products.filter(x => x.category === p.category)])].filter(x => x.id !== p.id).slice(0, n);
+export const posts = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+export const minutes = a => Math.max(1, Math.ceil(a.blocks.map(b => b.text ?? '').join(' ').split(/\s+/).length / 200));
+export { categories };

@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+import site from '../data/site-config.json';
+const { title, description = site.description, image, schema, affiliate } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title} | {site.name}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
+<meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+{image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+</head><body>
+<a class="sr skip" href="#main">Saltar al contenido</a>
+<header><a class="logo" href="/">{site.name}</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav"><a href="/blog/">Blog</a><a href="/productos/">Catálogo</a>
+  <form action="/productos/" role="search"><input type="search" name="q" placeholder="Buscar productos" aria-label="Buscar productos" /></form></nav></header>
+{site.demo && <p class="demo">Sitio de demostración: productos, precios y enlaces son ficticios.</p>}
+<main id="main">{affiliate && <p class="notice">{site.disclosure}</p>}<slot /></main>
+<footer><p>{site.name}. {site.tagline}.</p><a href="/blog/">Blog</a> <a href="/productos/">Catálogo</a><p><small>{site.disclosure}</small></p></footer>
+<script>
+  const m = document.getElementById('menu')!;
+  m.onclick = () => m.setAttribute('aria-expanded', String(document.getElementById('nav')!.classList.toggle('open')));
+</script>
+</body></html>

@@ -1,0 +1,4 @@
+---
+const { product, text } = Astro.props;
+---
+<a class="btn" href={product.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">{text ?? product.cta}<span class="sr"> (se abre en otra pestaña)</span></a>

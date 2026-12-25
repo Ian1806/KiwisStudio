@@ -1,0 +1,155 @@
+[
+  {
+    "id": "lampara",
+    "name": "Lámpara de escritorio (demo)",
+    "category": "escritorio",
+    "price": 45,
+    "oldPrice": 60,
+    "currency": "USD",
+    "showPrice": true,
+    "tags": [
+      "promo"
+    ],
+    "summary": "Luz orientable para leer y trabajar.",
+    "description": "Luz orientable para leer y trabajar. Ficha de demostración: reemplázala con datos verificados del producto real.",
+    "features": [
+      "Brazo articulado",
+      "Tamaño fácil de ubicar",
+      "Diseño sobrio"
+    ],
+    "benefits": [
+      "Menos sombras sobre el papel"
+    ],
+    "recommendation": "Puede interesarle a quien trabaja de noche. Antes de comprar, revisa medidas, materiales y garantía en la tienda.",
+    "image": "/images/lampara.svg",
+    "gallery": [],
+    "affiliateUrl": "https://example.com/demo/lampara",
+    "cta": "Ver producto",
+    "active": true,
+    "featured": true,
+    "popular": true,
+    "related": []
+  },
+  {
+    "id": "cuaderno",
+    "name": "Cuaderno de tapa dura (demo)",
+    "category": "escritorio",
+    "price": 12,
+    "oldPrice": null,
+    "currency": "USD",
+    "showPrice": true,
+    "tags": [
+      "basico"
+    ],
+    "summary": "Papel para planificar a mano.",
+    "description": "Papel para planificar a mano. Ficha de demostración: reemplázala con datos verificados del producto real.",
+    "features": [
+      "Apertura plana",
+      "Tamaño fácil de ubicar",
+      "Diseño sobrio"
+    ],
+    "benefits": [
+      "Escribir sin forzar el lomo"
+    ],
+    "recommendation": "Puede interesarle a quien organiza sus ideas en papel. Antes de comprar, revisa medidas, materiales y garantía en la tienda.",
+    "image": "/images/cuaderno.svg",
+    "gallery": [],
+    "affiliateUrl": "https://example.com/demo/cuaderno",
+    "cta": "Consultar oferta",
+    "active": true,
+    "featured": true,
+    "popular": false,
+    "related": []
+  },
+  {
+    "id": "cafetera",
+    "name": "Cafetera de émbolo (demo)",
+    "category": "cocina",
+    "price": 30,
+    "oldPrice": null,
+    "currency": "USD",
+    "showPrice": true,
+    "tags": [
+      "nuevo"
+    ],
+    "summary": "Café sin filtros desechables.",
+    "description": "Café sin filtros desechables. Ficha de demostración: reemplázala con datos verificados del producto real.",
+    "features": [
+      "Jarra de vidrio",
+      "Tamaño fácil de ubicar",
+      "Diseño sobrio"
+    ],
+    "benefits": [
+      "Preparación sencilla"
+    ],
+    "recommendation": "Puede interesarle a quien prepara una o dos tazas. Antes de comprar, revisa medidas, materiales y garantía en la tienda.",
+    "image": "/images/cafetera.svg",
+    "gallery": [],
+    "affiliateUrl": "https://example.com/demo/cafetera",
+    "cta": "Descubrir producto",
+    "active": true,
+    "featured": true,
+    "popular": true,
+    "related": []
+  },
+  {
+    "id": "tabla",
+    "name": "Tabla de cortar de madera (demo)",
+    "category": "cocina",
+    "price": null,
+    "oldPrice": null,
+    "currency": "USD",
+    "showPrice": false,
+    "tags": [],
+    "summary": "Superficie amplia para cocinar.",
+    "description": "Superficie amplia para cocinar. Ficha de demostración: reemplázala con datos verificados del producto real.",
+    "features": [
+      "Borde con canal",
+      "Tamaño fácil de ubicar",
+      "Diseño sobrio"
+    ],
+    "benefits": [
+      "Encimera más limpia"
+    ],
+    "recommendation": "Puede interesarle a quien cocina a diario. Antes de comprar, revisa medidas, materiales y garantía en la tienda.",
+    "image": "/images/tabla.svg",
+    "gallery": [],
+    "affiliateUrl": "https://example.com/demo/tabla",
+    "cta": "Ver producto",
+    "active": true,
+    "featured": false,
+    "popular": false,
+    "related": []
+  },
+  {
+    "id": "manta",
+    "name": "Manta de algodón (demo)",
+    "category": "hogar",
+    "price": 38,
+    "oldPrice": null,
+    "currency": "USD",
+    "showPrice": true,
+    "tags": [
+      "nuevo"
+    ],
+    "summary": "Abrigo ligero para el sofá.",
+    "description": "Abrigo ligero para el sofá. Ficha de demostración: reemplázala con datos verificados del producto real.",
+    "features": [
+      "Tejido lavable",
+      "Tamaño fácil de ubicar",
+      "Diseño sobrio"
+    ],
+    "benefits": [
+      "Cómoda en noches frescas"
+    ],
+    "recommendation": "Puede interesarle a quien lee en el sofá. Antes de comprar, revisa medidas, materiales y garantía en la tienda.",
+    "image": "/images/manta.svg",
+    "gallery": [],
+    "affiliateUrl": "https://example.com/demo/manta",
+    "cta": "Consultar oferta",
+    "active": true,
+    "featured": false,
+    "popular": true,
+    "related": []
+  }
+]

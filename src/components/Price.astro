@@ -1,0 +1,5 @@
+---
+import { money } from '../utils/products.js';
+const { p } = Astro.props;
+---
+{p.showPrice && p.price != null && <p class="price">{money(p.price, p.currency)} {p.oldPrice && <s>{money(p.oldPrice, p.currency)}</s>} <small>precio de ejemplo</small></p>}

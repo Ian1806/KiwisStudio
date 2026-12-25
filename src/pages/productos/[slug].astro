@@ -1,0 +1,23 @@
+---
+import Main from '../../layouts/MainLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import ProductRoulette from '../../components/ProductRoulette.astro';
+import AffiliateButton from '../../components/AffiliateButton.astro';
+import Price from '../../components/Price.astro';
+import PostList from '../../components/PostList.astro';
+import { products, related, catName, posts } from '../../utils/products.js';
+export const getStaticPaths = () => products.map(p => ({ params: { slug: p.id }, props: { p } }));
+const { p } = Astro.props;
+const reads = posts.filter(a => a.products.includes(p.id));
+// Sin "offers": no declarar precios ni disponibilidad no verificados
+const schema = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.summary };
+---
+<Main title={p.name} description={p.summary} image={p.image} schema={schema} affiliate>
+  <section class="split"><img src={p.image} alt={p.name} /><div><a href={`/categorias/${p.category}/`}>{catName(p.category)}</a><h1>{p.name}</h1><p>{p.summary}</p><Price p={p} /><AffiliateButton product={p} /></div></section>
+  <section class="prose"><h2>Sobre el producto</h2><p>{p.description}</p>{p.gallery.map(src => <img src={src} alt={p.name} loading="lazy" />)}</section>
+  <section><h2>Características y beneficios</h2><div class="grid">{[...p.features, ...p.benefits].map(f => <div class="block">{f}</div>)}</div></section>
+  <section class="block note"><h2>Por qué lo recomendamos</h2><p>{p.recommendation}</p><AffiliateButton product={p} /></section>
+  {related(p).length > 0 && <section><h2>De la misma categoría</h2><div class="grid">{related(p).map(x => <ProductCard p={x} />)}</div></section>}
+  {reads.length > 0 && <section><h2>Artículos relacionados</h2><PostList list={reads} /></section>}
+  <ProductRoulette current={p.id} picks={p.related} />
+</Main>

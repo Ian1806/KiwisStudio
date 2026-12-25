@@ -1,0 +1,10 @@
+---
+import Main from '../../layouts/MainLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import PostList from '../../components/PostList.astro';
+import { products, posts, categories } from '../../utils/products.js';
+export const getStaticPaths = () => categories.map(c => ({ params: { slug: c.id }, props: { c } }));
+const { c } = Astro.props;
+---
+<Main title={c.name} affiliate><h1>{c.name}</h1><div class="grid">{products.filter(p => p.category === c.id).map(p => <ProductCard p={p} />)}</div>
+<section><h2>Artículos</h2>{posts.some(a => a.category === c.id) ? <PostList list={posts.filter(a => a.category === c.id)} /> : <p>Aún no hay artículos. <a href="/blog/">Ver todo el blog</a></p>}</section></Main>
